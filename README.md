@@ -31,13 +31,26 @@ TFL 框架是统计师交给程序员的施工图。SAP 改一版，框架就得
 
 ## 安装
 
-DSH：
+一个目录三种装法，`SKILL.md` 与 `agents/openai.yaml` 都是通用格式，不需要改文件。
+
+| Agent | 装到哪 | 命令 |
+| --- | --- | --- |
+| Codex（用户级，所有仓库可用） | `~/.agents/skills/tfl-framework-review` | `git clone https://github.com/LawrenZzz/tfl-framework-review.git "$env:USERPROFILE\.agents\skills\tfl-framework-review"` |
+| Codex（仓库级，团队共享） | `<repo>/.agents/skills/tfl-framework-review` | 装到仓库里，Codex 从 CWD 向上扫 `.agents/skills` |
+| Claude Code | `~/.claude/skills/tfl-framework-review` | 同上，换路径即可 |
+| DSH | `~/.dsh/skills/tfl-framework-review` | 同上，换路径即可 |
+
+PowerShell 版（Codex 用户级）：
 
 ```powershell
-git clone https://github.com/LawrenZzz/tfl-framework-review.git "$env:USERPROFILE\.dsh\skills\tfl-framework-review"
+git clone https://github.com/LawrenZzz/tfl-framework-review.git "$env:USERPROFILE\.agents\skills\tfl-framework-review"
 ```
 
-Claude Code：克隆到 `~/.claude/skills/tfl-framework-review`。其它 agent：把 `SKILL.md` 挂进 `AGENTS.md` / 系统提示，`references/` 与 `scripts/` 用绝对路径引用。
+也可以让 Codex 自己装：`$skill-installer` 然后说「从 https://github.com/LawrenZzz/tfl-framework-review 装这个技能」。装完 Codex 自动识别；没出现就重启。
+
+更新：`git -C <安装目录> pull`。
+
+其它 agent：把 `SKILL.md` 挂进 `AGENTS.md` / 系统提示，`references/` 与 `scripts/` 用绝对路径引用。
 
 ## 怎么用
 
@@ -54,6 +67,8 @@ Claude Code：克隆到 `~/.claude/skills/tfl-framework-review`。其它 agent�
 
 ```
 SKILL.md                              主文件：铁律 9 条 + 流程 + 脚本 + 常见坑
+AGENTS.md                             兜底：被 clone 成普通仓库时，Codex 靠它找到 SKILL.md
+agents/openai.yaml                    Codex/ChatGPT 桌面端的展示名、简介、默认提示语
 references/template-format-rules.md   模版库格式规则（表头、框线、字号、注释）
 scripts/
   tfl_dump.py      抽表与表题

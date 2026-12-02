@@ -1,0 +1,7 @@
+interface:
+  display_name: "TFL 框架修订"
+  short_description: "按最新 SAP 与批注意见修订临床 TFL 框架，产出带修订痕迹的框架稿与逐表核对记录"
+  default_prompt: "按最新 SAP 和本轮批注意见修订这份 TFL 框架，最小改动、带修订痕迹，最后给一份逐表核对记录。"
+
+policy:
+  allow_implicit_invocation: true
